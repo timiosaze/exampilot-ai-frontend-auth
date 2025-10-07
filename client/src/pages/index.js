@@ -1,0 +1,11 @@
+export { default as Login } from "./login";
+export { default as LoginWithPassword } from "./loginWithPassword";
+export { default as LoginWithCode } from "./loginWithCode";
+export { default as Register } from "./register";
+export { default as RegisterWithData } from "./registerWithData";
+export { default as ResetPassword } from "./resetPassword";
+export { default as ResetPasswordCode } from "./resetPasswordCode";
+export { default as ResetWithEmail } from "./resetWithEmail";
+export { default as RegisterWithMagicLink } from "./registerWithMagicLink";
+export { default as ResetPasswordConfirm } from "./resetPasswordConfirm";
+export { default as Test } from "./test";
