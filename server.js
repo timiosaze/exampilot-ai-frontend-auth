@@ -24,21 +24,12 @@ app.use(express.urlencoded({ extended: false }));
 const __dirname = dirname(fileURLToPath(import.meta.url)); // ESM module fix
 app.use(express.static(path.resolve(__dirname, "./public"))); // Serve static files from the "public" directory
 
-app.get("/", (req, res) => {
-  res.send("Hello from the backend!");
-});
-
 app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoutes);
 
 if (process.env.NODE_ENV === "development") {
   app.use(morgan("dev"));
 }
-
-app.post("/", (req, res) => {
-  console.log(req);
-  res.json({ message: "data received", data: req.body });
-});
 
 app.use("*", (req, res) => {
   res.status(404).json({ msg: "not found" });
