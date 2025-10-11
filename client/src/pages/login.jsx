@@ -1,4 +1,25 @@
+import { Form, Link, redirect } from "react-router";
+import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import customFetch from "../../../utils/customFetch.js";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+export const action = async ({ request }) => {
+  const formData = await request.formData();
+  const data = Object.fromEntries(formData);
+  try {
+    await customFetch.post("/auth/login", data);
+    toast.success("Login Successful");
+    window.location.href = "/";
+  } catch (error) {
+    toast.error(error?.response?.data?.msg);
+    return error;
+  }
+};
+
 const login = () => {
+  const [showPassword, setShowPassword] = useState(false);
   return (
     <section class="bg-slate-200 font-sans">
       <div class="flex h-screen">
@@ -14,22 +35,22 @@ const login = () => {
               <div class="flex justify-between items-center lg:hidden">
                 <div class="h-10 w-10 bg-slate-200"></div>
                 <div class="font-light text-sm">
-                  <a
-                    href="#"
+                  <Link
+                    to="/register"
                     class="text-[#149DFF] font-medium hover:text-blue-800 hover:underline"
                   >
                     Sign up here
-                  </a>
+                  </Link>
                 </div>
               </div>
               <div class="font-light text-sm hidden lg:block">
                 <span class="text-slate-500">Don't have an account? </span>
-                <a
-                  href="#"
+                <Link
+                  to="/register"
                   class="text-teal-500 font-medium hover:text-blue-800 hover:underline"
                 >
                   Sign up here
-                </a>
+                </Link>
               </div>
             </div>
             <div>
@@ -78,32 +99,74 @@ const login = () => {
                 </span>
                 <hr class="flex-grow border-t border-gray-300" />
               </div>
-
-              <div class="mb-6">
-                <div>
-                  <label
-                    for="email"
-                    class="block mb-2 text-sm text-gray-900 dark:text-white"
-                  >
-                    Email address
-                  </label>
+              <Form method="post">
+                <div class="mb-6">
+                  <div>
+                    <label
+                      for="email"
+                      class="block mb-2 text-sm text-gray-900 dark:text-white"
+                    >
+                      Email address
+                    </label>
+                  </div>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full py-3.5 px-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                    placeholder="john.doe@company.com"
+                    required
+                  />
                 </div>
-                <input
-                  type="email"
-                  id="email"
-                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full py-3.5 px-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                  placeholder="john.doe@company.com"
-                  required
-                />
-              </div>
-              <div class="">
-                <button
-                  type="submit"
-                  class="text-white w-full transition-all ease-in-out bg-[#032250] hover:bg-[rgb(2,27,64)] focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg text-sm px-6 py-3 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-                >
-                  Login
-                </button>
-              </div>
+                <div class="mb-2">
+                  <div>
+                    <label
+                      for="password"
+                      class="block mb-2 text-sm text-gray-900 dark:text-white"
+                    >
+                      Password
+                    </label>
+                  </div>
+                  <div className="relative">
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      name="password"
+                      placeholder="Password"
+                      className="bg-white border placeholder:text-[#717784] border-gray-300 text-gray-900 text-sm rounded-lg w-full py-3.5 px-4 font-light focus:outline-none focus:ring-2 focus:ring-blue-500
+        "
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-600"
+                    >
+                      {showPassword ? (
+                        <EyeOff className="w-5 h-5" />
+                      ) : (
+                        <Eye className="w-5 h-5" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+                <div className="mb-6">
+                  <p class="text-sm">
+                    <Link
+                      to="/reset-password"
+                      className="hover:underline hover:text-blue-600 transition-colors ease-in-out"
+                    >
+                      Forgot Password?
+                    </Link>
+                  </p>
+                </div>
+                <div class="">
+                  <button
+                    type="submit"
+                    class="text-white w-full transition-all ease-in-out bg-[#032250] hover:bg-[rgb(2,27,64)] focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg text-sm px-6 py-3 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                  >
+                    Login
+                  </button>
+                </div>
+              </Form>
             </div>
           </div>
         </div>

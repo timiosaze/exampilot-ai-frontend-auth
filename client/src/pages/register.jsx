@@ -1,3 +1,19 @@
+// import customFetch from "../../utils/customFetch.js";
+// import { toast } from "react-toastify";
+// import "react-toastify/dist/ReactToastify.css";
+
+// export const action = async ({ request }) => {
+//   const formData = await request.formData();
+//   const data = Object.fromEntries(formData);
+//   try {
+//     await customFetch.post("/auth/register", data);
+//     toast.success("Registration Successful");
+//     return redirect("/");
+//   } catch (error) {
+//     toast.error(error?.response?.data?.msg);
+//     return error;
+//   }
+// };
 const register = () => {
   return (
     <section class="bg-slate-200 font-sans">
@@ -21,22 +37,22 @@ const register = () => {
               <div class="flex justify-between items-center lg:hidden">
                 <div class="h-10 w-10 bg-slate-200"></div>
                 <div class="font-light text-sm">
-                  <a
-                    href="#"
+                  <Link
+                    to="/register"
                     class="text-[#149DFF] font-medium hover:text-blue-800 hover:underline"
                   >
                     Sign up here
-                  </a>
+                  </Link>
                 </div>
               </div>
               <div class="font-light text-sm hidden lg:block">
                 <span class="text-slate-500">Already have an account? </span>
-                <a
-                  href="#"
+                <Link
+                  to="/register"
                   class="text-[#149DFF] font-medium hover:text-blue-800 hover:underline"
                 >
                   Login here
-                </a>
+                </Link>
               </div>
             </div>
             <div>

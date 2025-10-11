@@ -4,8 +4,10 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon server.js",
-    "setup-project": "npm i && cd client && npm i"
+    "server": "nodemon server",
+    "client": "cd client && npm run dev",
+    "dev": "concurrently --kill-others-on-fail \" npm run server\" \" npm run client\"",
+    "postinstall": "flowbite-react register"
   },
   "type": "module",
   "keywords": [],
@@ -17,6 +19,8 @@
     "cloudinary": "^2.7.0",
     "concurrently": "^9.2.1",
     "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "crypto": "^1.0.1",
     "datauri": "^4.1.0",
     "dayjs": "^1.11.18",
     "dotenv": "^17.2.3",
@@ -28,10 +32,13 @@
     "helmet": "^8.1.0",
     "http-status-codes": "^2.3.0",
     "jsonwebtoken": "^9.0.2",
+    "mailtrap": "^4.3.0",
     "mongoose": "^8.19.1",
     "morgan": "^1.10.1",
     "multer": "^2.0.2",
     "nanoid": "^5.1.6",
-    "nodemon": "^3.1.10"
+    "nodemailer": "^6.10.1",
+    "nodemon": "^3.1.10",
+    "tailwindcss": "^4.1.14"
   }
 }

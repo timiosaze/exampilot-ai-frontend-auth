@@ -7,14 +7,16 @@ import { dirname } from "path";
 import { fileURLToPath } from "url";
 import path from "path";
 import connectMongoDB from "./db/connectMongoDB.js";
-
+import authRoutes from "./routes/auth.routes.js";
+import userRoutes from "./routes/user.routes.js";
 // import { Configuration, OpenAIApi } from "openai";   --- IGNORE ---
-
+import cors from "cors";
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+app.use(cors());
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -24,6 +26,22 @@ app.use(express.static(path.resolve(__dirname, "./public"))); // Serve static fi
 
 app.get("/", (req, res) => {
   res.send("Hello from the backend!");
+});
+
+app.use("/api/auth", authRoutes);
+app.use("/api/user", userRoutes);
+
+if (process.env.NODE_ENV === "development") {
+  app.use(morgan("dev"));
+}
+
+app.post("/", (req, res) => {
+  console.log(req);
+  res.json({ message: "data received", data: req.body });
+});
+
+app.use("*", (req, res) => {
+  res.status(404).json({ msg: "not found" });
 });
 
 app.use((err, req, res, next) => {
@@ -40,6 +58,6 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
   connectMongoDB();
+  console.log(`Server is running on http://localhost:${PORT}`);
 });
