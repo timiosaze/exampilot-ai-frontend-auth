@@ -126,7 +126,7 @@ export const forgotPassword = async (req, res) => {
     // Send email with reset token (you need to implement sendPasswordResetEmail)
     await sendPasswordResetEmail(
       user.email,
-      `${process.env.CLIENT_URL}reset-password-code-confirm/${user.resetPasswordToken}`
+      `http://localhost:5000/reset-password-code-confirm/${user.resetPasswordToken}`
     );
 
     res.status(StatusCodes.OK).json({

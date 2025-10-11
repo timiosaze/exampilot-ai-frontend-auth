@@ -26,6 +26,9 @@ app.use(express.static(path.resolve(__dirname, "./public"))); // Serve static fi
 
 app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoutes);
+app.get("*", (req, res) => {
+  res.sendFile(path.resolve(__dirname, "./public", "index.html"));
+});
 
 if (process.env.NODE_ENV === "development") {
   app.use(morgan("dev"));
